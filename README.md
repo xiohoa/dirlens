@@ -1,10 +1,12 @@
 <div align="center">
 
-# 🔍 dirlens
+<img src="assets/logo.png" width="128" alt="dirlens logo">
+
+# dirlens
 
 **一眼看清哪个文件夹最占空间的目录大小分析工具**
 
-Rust · 零依赖 · 跨平台
+Rust · 零依赖 · 跨平台 · 彩色终端输出
 
 [![Rust](https://img.shields.io/badge/Rust-1.70%2B-orange)](https://www.rust-lang.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
@@ -20,6 +22,8 @@ Rust · 零依赖 · 跨平台
 
 无需安装任何依赖、无需配置文件、无需联网，单个二进制文件拷到哪都能跑。
 
+![dirlens 运行截图](assets/screenshot.png)
+
 ## 核心功能
 
 | 模块 | 能力说明 |
@@ -30,6 +34,12 @@ Rust · 零依赖 · 跨平台
 | 多层展开 | `-d` 展开 1~5 层树形结构 |
 | 排除目录 | `-e` 跳过 `target`、`node_modules` 等目录 |
 | 人类可读 | 自动换算 B / KB / MB / GB / TB |
+| 彩色输出 | 占比越热颜色越红（绿→黄→红），`--no-color` 可关 |
+| 扩展名统计 | `--ext` 看哪种文件最占空间 |
+| 最大文件 | `--largest N` 直接揪出最大的 N 个文件 |
+| 灵活排序 | `--sort size/name/files`、`--reverse`、`--min-size 10MB` |
+| JSON 输出 | `--json` 供脚本处理 |
+| 隐藏文件 | `--no-hidden` 跳过 `.` 开头的文件/目录 |
 
 ## 与其他方案的差异
 
@@ -71,6 +81,10 @@ dirlens ~/Downloads      # 分析下载文件夹
 dirlens . -n 5           # 只看最大的 5 个
 dirlens . -d 2 -e target # 展开两层，排除 target
 dirlens . -a             # 显示全部
+dirlens ~/Downloads --ext        # 按扩展名统计
+dirlens . --largest 10           # 最大的 10 个文件
+dirlens . --min-size 10MB        # 只看 10MB 以上的
+dirlens . --json                 # JSON 输出
 ```
 
 ### 参数说明
@@ -82,6 +96,14 @@ dirlens . -a             # 显示全部
 | `-d, --depth <N>` | 展开层级，1~5 | 1 |
 | `-e, --exclude <名字>` | 排除指定名字，可多次使用 | 无 |
 | `-a, --all` | 显示全部条目 | 关 |
+| `--sort <方式>` | 排序 size / name / files | size |
+| `--reverse` | 反转排序 | 关 |
+| `--ext` | 按扩展名统计 | 关 |
+| `--largest <N>` | 列出最大的 N 个文件 | 关 |
+| `--min-size <大小>` | 只显示不小于该大小（如 10MB） | 0 |
+| `--no-hidden` | 跳过隐藏文件/目录 | 关 |
+| `--json` | JSON 输出 | 关 |
+| `--no-color` | 关闭彩色（或设 `NO_COLOR`） | 自动 |
 | `-h, --help` | 显示帮助 | — |
 | `-v, --version` | 显示版本 | — |
 
@@ -95,6 +117,9 @@ dirlens/
 ├── src/
 │   ├── lib.rs        # 核心：统计、格式化、条形图
 │   └── main.rs       # 命令行入口与树形输出
+├── assets/
+│   ├── logo.svg / logo.png   # 软件图标
+│   └── screenshot.png        # 运行截图
 └── tests/
     └── scan.rs       # 集成测试
 ```

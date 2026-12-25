@@ -44,3 +44,28 @@ fn measure_missing_path_is_zero() {
     assert_eq!(entry.size, 0);
     assert_eq!(entry.files, 0);
 }
+
+#[test]
+fn extension_stats_and_largest() {
+    use dirlens::{extension_stats, largest_files, ScanOptions};
+    let dir = fixture("ext");
+    let stats = extension_stats(&dir, &ScanOptions::default());
+    assert_eq!(stats[0].0, "bin");
+    assert_eq!(stats[0].1, 5120);
+    assert_eq!(stats[0].2, 2);
+    let top = largest_files(&dir, &ScanOptions::default(), 1);
+    assert_eq!(top.len(), 1);
+    assert_eq!(top[0].size, 4096);
+    fs::remove_dir_all(&dir).unwrap();
+}
+
+#[test]
+fn no_hidden_skips_dotfiles() {
+    use dirlens::{measure_with, ScanOptions};
+    let dir = fixture("hidden");
+    fs::write(dir.join(".secret"), vec![0u8; 1000]).unwrap();
+    let all = measure_with(&dir, &ScanOptions::default());
+    let visible = measure_with(&dir, &ScanOptions { exclude: vec![], no_hidden: true });
+    assert_eq!(all.size - visible.size, 1000);
+    fs::remove_dir_all(&dir).unwrap();
+}

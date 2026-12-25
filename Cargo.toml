@@ -1,6 +1,6 @@
 [package]
 name = "dirlens"
-version = "0.1.0"
+version = "0.2.0"
 edition = "2021"
 description = "目录大小分析工具：快速看清哪个文件夹最占空间"
 license = "MIT"
